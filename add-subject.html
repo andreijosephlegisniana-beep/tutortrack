@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Subject - TutorTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TutorTrack</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="create-subject.html" class="active">Create Subject</a>
+                <a href="subjects.html">View Subjects</a>
+                <a href="add-student.html">Add Student</a>
+                <a href="students.html">View Students</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Create New Subject</h2>
+            <form class="form-card" id="subjectForm">
+                <div class="form-group">
+                    <label for="subject-code">Subject Code</label>
+                    <input type="text" id="subject-code" placeholder="e.g., MATH101" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject-name">Subject Name</label>
+                    <input type="text" id="subject-name" placeholder="e.g., College Algebra" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" placeholder="Brief description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="units">Units</label>
+                    <input type="number" id="units" min="1" max="5" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Subject</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        const subjectForm = document.getElementById('subjectForm');
+        
+        subjectForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const subject = {
+                id: Date.now(),
+                code: document.getElementById('subject-code').value,
+                name: document.getElementById('subject-name').value,
+                description: document.getElementById('description').value,
+                units: document.getElementById('units').value
+            };
+            
+            let subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+            subjects.push(subject);
+            localStorage.setItem('subjects', JSON.stringify(subjects));
+            
+            alert('✅ Subject saved successfully!');
+            subjectForm.reset();
+        });
+    </script>
+</body>
+</html>

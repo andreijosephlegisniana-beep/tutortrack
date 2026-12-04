@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject List - TutorTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TutorTrack</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="create-subject.html">Create Subject</a>
+                <a href="subjects.html" class="active">View Subjects</a>
+                <a href="add-student.html">Add Student</a>
+                <a href="students.html">View Students</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>📚 Subject Records</h2>
+            <div id="subjectList" class="list-container">
+                <!-- Subjects will load here -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function loadSubjects() {
+            const subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+            const container = document.getElementById('subjectList');
+            
+            if (subjects.length === 0) {
+                container.innerHTML = '<p class="empty-msg">No subjects added yet.</p>';
+                return;
+            }
+            
+            container.innerHTML = subjects.map(subject => `
+                <div class="record-card">
+                    <h4>${subject.code} — ${subject.name}</h4>
+                    <p><strong>Units:</strong> ${subject.units}</p>
+                    <p><strong>Description:</strong> ${subject.description || '—'}</p>
+                    <button class="btn-delete" onclick="deleteSubject(${subject.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+        
+        function deleteSubject(id) {
+            if (confirm('Delete this subject?')) {
+                let subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+                subjects = subjects.filter(s => s.id !== id);
+                localStorage.setItem('subjects', JSON.stringify(subjects));
+                loadSubjects();
+            }
+        }
+        
+        loadSubjects();
+    </script>
+</body>
+</html>
