@@ -1,10 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="refresh" content="0; url=login.html">
-    <title>TutorTrack</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorTrack - Home</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    Redirecting to login...
+    <div class="container">
+        <header>
+            <h1>TutorTrack</h1>
+            <p class="subtitle">Your Tutor Management System</p>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="create-subject.html">Create Subject</a>
+                <a href="subjects.html">View Subjects</a>
+                <a href="add-student.html">Add Student</a>
+                <a href="students.html">View Students</a>
+            </nav>
+        </header>
+
+        <main class="home-grid">
+            <div class="card" onclick="window.location.href='create-subject.html'">
+                <h3>📚 Create Subject</h3>
+                <p>Add and manage subjects/courses</p>
+            </div>
+            <div class="card" onclick="window.location.href='subjects.html'">
+                <h3>📋 Subject List</h3>
+                <p>View all saved subjects</p>
+            </div>
+            <div class="card" onclick="window.location.href='add-student.html'">
+                <h3>👤 Add Student</h3>
+                <p>Register new students</p>
+            </div>
+            <div class="card" onclick="window.location.href='students.html'">
+                <h3>📋 Student List</h3>
+                <p>View all student records</p>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
